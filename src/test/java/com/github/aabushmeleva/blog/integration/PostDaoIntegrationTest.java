@@ -72,7 +72,6 @@ class PostDaoIntegrationTest extends AbstractIntegrationTest {
 
     private static final String TAG_BIOLOGY = "biology";
     private static final String TAG_BIOETHICS = "bioethics";
-    private static final String POST_TEXT = "Post text";
 
     private Post savePost(String title, String... tags) {
         Post post = postDao.save(
