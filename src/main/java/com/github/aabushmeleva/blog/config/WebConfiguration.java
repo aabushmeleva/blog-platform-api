@@ -11,13 +11,6 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
-@EnableWebMvc
-@ComponentScan(basePackages = {
-        "com.github.aabushmeleva.blog.controller",
-        "com.github.aabushmeleva.blog.service",
-        "com.github.aabushmeleva.blog.dao",
-        "com.github.aabushmeleva.blog.storage"
-})
 public class WebConfiguration implements WebMvcConfigurer {
 
     private static final String FRONTEND_ORIGIN = "http://localhost";
@@ -27,10 +20,5 @@ public class WebConfiguration implements WebMvcConfigurer {
         registry.addMapping("/api/**")
                 .allowedOrigins(FRONTEND_ORIGIN)
                 .allowedMethods("GET", "POST", "PUT", "DELETE");
-    }
-
-    @Bean(name = DispatcherServlet.MULTIPART_RESOLVER_BEAN_NAME)
-    public MultipartResolver multipartResolver() {
-        return new StandardServletMultipartResolver();
     }
 }
