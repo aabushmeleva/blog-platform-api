@@ -38,6 +38,14 @@ dependencies {
     mockitoAgent("org.mockito:mockito-core") { isTransitive = false }
 }
 
+tasks.bootJar {
+    archiveFileName = "blog-platform-api.jar"
+}
+
+tasks.jar {
+    enabled = false
+}
+
 tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
     options.compilerArgs.add("-parameters")
