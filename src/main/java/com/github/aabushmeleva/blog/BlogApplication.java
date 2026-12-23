@@ -1,5 +1,6 @@
 package com.github.aabushmeleva.blog;
 
+import com.github.aabushmeleva.blog.listener.StartupConfigurationValidator;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -7,6 +8,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class BlogApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(BlogApplication.class, args);
+
+        SpringApplication app = new SpringApplication(BlogApplication.class);
+        app.addListeners(new StartupConfigurationValidator());
+        app.run();
     }
 }
