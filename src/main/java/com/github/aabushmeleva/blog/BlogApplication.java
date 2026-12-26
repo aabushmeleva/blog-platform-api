@@ -11,6 +11,6 @@ public class BlogApplication {
 
         SpringApplication app = new SpringApplication(BlogApplication.class);
         app.addListeners(new StartupConfigurationValidator());
-        app.run();
+        app.run(args);
     }
 }
