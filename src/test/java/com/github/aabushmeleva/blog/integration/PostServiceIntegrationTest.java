@@ -1,19 +1,13 @@
 package com.github.aabushmeleva.blog.integration;
 
-import com.github.aabushmeleva.blog.dao.CommentDao;
 import com.github.aabushmeleva.blog.dao.PostDao;
 import com.github.aabushmeleva.blog.dao.TagDao;
 import com.github.aabushmeleva.blog.dto.PostCreateRequest;
 import com.github.aabushmeleva.blog.dto.PostResponse;
 import com.github.aabushmeleva.blog.model.Post;
 import com.github.aabushmeleva.blog.service.PostService;
-import com.github.aabushmeleva.blog.service.PostServiceImpl;
-import com.github.aabushmeleva.blog.service.mapper.PostMapper;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.ApplicationEventPublisher;
 
 import java.util.List;
 

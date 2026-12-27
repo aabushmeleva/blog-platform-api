@@ -5,13 +5,10 @@ import com.github.aabushmeleva.blog.dao.PostDao;
 import com.github.aabushmeleva.blog.dao.TagDao;
 import com.github.aabushmeleva.blog.model.Comment;
 import com.github.aabushmeleva.blog.model.Post;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.context.WebApplicationContext;
 
 import java.util.List;
 
@@ -25,9 +22,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class PostMvcIntegrationTest extends AbstractIntegrationTest {
 
     @Autowired
-    private WebApplicationContext webApplicationContext;
-
-    @Autowired
     private PostDao postDao;
 
     @Autowired
@@ -36,14 +30,8 @@ class PostMvcIntegrationTest extends AbstractIntegrationTest {
     @Autowired
     private CommentDao commentDao;
 
+    @Autowired
     private MockMvc mockMvc;
-
-    @BeforeEach
-    void setup() {
-        mockMvc = MockMvcBuilders
-                .webAppContextSetup(webApplicationContext)
-                .build();
-    }
 
     @Test
     void shouldReturnPostPageWithContractFields() throws Exception {
